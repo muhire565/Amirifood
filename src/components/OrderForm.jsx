@@ -20,7 +20,7 @@ import './orderform.css'
     - Who has access: Anyone
  4. Copy the deployment URL and replace YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL below
 */
-const SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL'
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzGIfcvdJwfQAu281JsNRENOOw5kXNreaVzouYucC74OwG0tebTC6CvBU3aOUv-CC8E/exec'
 
 function moneyUGX(v) {
   return `UGX ${Number(v).toLocaleString()}`
