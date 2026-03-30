@@ -1,0 +1,113 @@
+.section--contact {
+  background: linear-gradient(180deg, rgba(26, 26, 26, 0.15), transparent 60%);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 34px;
+  align-items: start;
+}
+
+.infoList {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+.infoRow {
+  display: flex;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 16px;
+  background: rgba(26, 26, 26, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.infoRow__icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--primary);
+  flex: 0 0 auto;
+}
+.infoRow__label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: rgba(245, 240, 232, 0.92);
+}
+.infoRow__value {
+  font-family: var(--font-ui);
+  color: rgba(245, 240, 232, 0.8);
+  margin-top: 2px;
+}
+.infoRow__value a {
+  color: var(--primary);
+  text-decoration: none;
+}
+.infoRow__value a:hover {
+  text-decoration: underline;
+}
+
+.socialBig {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.socialBig__item {
+  height: 48px;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(245, 240, 232, 0.88);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.socialBig__item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(201, 168, 76, 0.38);
+}
+.socialBig__icon {
+  width: 18px;
+  height: 18px;
+}
+.socialBig__item--fb:hover {
+  color: #1877f2;
+}
+.socialBig__item--ig:hover {
+  color: #ff4aa2;
+}
+.socialBig__item--x:hover {
+  color: #3ea6ff;
+}
+.socialBig__item--wa:hover {
+  color: #35d07f;
+}
+.socialBig__item--yt:hover {
+  color: #ff3d3d;
+}
+
+.mapFrame {
+  border-radius: 18px;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 12px;
+}
+
+@media (max-width: 1024px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .socialBig {
+    grid-template-columns: 1fr;
+  }
+}
+

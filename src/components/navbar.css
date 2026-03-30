@@ -1,0 +1,310 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  background: transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.nav--scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.nav__inner {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 0;
+  color: inherit;
+}
+
+.nav__logo {
+  height: 52px;
+  width: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.nav__brandText {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: var(--primary);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav__link {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: rgba(245, 240, 232, 0.86);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 6px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+  opacity: 0.9;
+}
+.nav__link:hover {
+  color: var(--cream);
+}
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+.nav__link.is-active {
+  color: var(--primary);
+}
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav__cart {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.nav__cart:hover {
+  transform: translateY(-1px);
+  border-color: rgba(201, 168, 76, 0.45);
+  background: rgba(201, 168, 76, 0.06);
+}
+.nav__cartIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.nav__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+.nav__badge.is-bump {
+  animation: badgeBounce 0.45s ease both;
+}
+
+.nav__order {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: var(--primary);
+  color: #090909;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.nav__order:hover {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+  box-shadow: 0 14px 40px rgba(201, 168, 76, 0.14);
+}
+
+.nav__hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--cream);
+  cursor: pointer;
+}
+.nav__hamburgerIcon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Mobile overlay menu */
+.mnav {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+}
+.mnav--open {
+  pointer-events: auto;
+}
+.mnav__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  border: 0;
+}
+.mnav--open .mnav__backdrop {
+  opacity: 1;
+}
+.mnav__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(14px);
+  transform: translateY(-18px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+  padding: 96px 24px 28px;
+}
+.mnav--open .mnav__panel {
+  transform: translateY(0);
+  opacity: 1;
+}
+.mnav__links {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+.mnav__link {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: rgba(245, 240, 232, 0.9);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 28px;
+  padding: 10px 12px;
+}
+.mnav__link.is-active {
+  color: var(--primary);
+}
+.mnav__bottom {
+  margin-top: 22px;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+.mnav__socialRow {
+  display: flex;
+  gap: 10px;
+}
+.mnav__social {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mnav__socialIcon {
+  width: 20px;
+  height: 20px;
+}
+.mnav__social--fb:hover {
+  color: #1877f2;
+}
+.mnav__social--ig:hover {
+  color: #ff4aa2;
+  background: linear-gradient(135deg, rgba(255, 118, 67, 0.12), rgba(255, 74, 162, 0.12));
+}
+.mnav__social--x:hover {
+  color: #3ea6ff;
+}
+.mnav__cta {
+  width: min(520px, 100%);
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: var(--primary);
+  color: #090909;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 768px) {
+  .nav__inner {
+    height: 70px;
+    width: calc(100% - 32px);
+  }
+  .nav__links {
+    display: none;
+  }
+  .nav__order {
+    display: none;
+  }
+  .nav__hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav__logo {
+    height: 46px;
+  }
+}
+

@@ -1,0 +1,94 @@
+:root {
+  --topbar-h: 36px;
+}
+
+.topbar {
+  height: var(--topbar-h);
+  background: var(--dark-2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+  display: flex;
+  align-items: center;
+  animation: fadeIn 0.6s ease both;
+}
+
+.topbar__inner {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+.topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar__phone {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.topbar__wa {
+  color: var(--cream);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.95;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.topbar__wa:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar__social {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  background: rgba(255, 255, 255, 0.02);
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.topbar__social:hover {
+  transform: translateY(-1px);
+  border-color: rgba(201, 168, 76, 0.35);
+}
+.topbar__social--fb:hover {
+  color: #1877f2;
+}
+.topbar__social--x:hover {
+  color: #3ea6ff;
+}
+.topbar__social--ig:hover {
+  color: #ff4aa2;
+  background: linear-gradient(135deg, rgba(255, 118, 67, 0.12), rgba(255, 74, 162, 0.12));
+}
+
+.topbar__icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    display: none;
+  }
+}
+

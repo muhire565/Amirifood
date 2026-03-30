@@ -1,0 +1,164 @@
+.section--gallery {
+  background: transparent;
+}
+
+.masonry {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+
+.masonryItem {
+  position: relative;
+  border: 0;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: 220px;
+}
+.masonryItem--normal {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+.masonryItem--tall {
+  grid-column: span 4;
+  grid-row: span 2;
+  min-height: 460px;
+}
+.masonryItem--wide {
+  grid-column: span 8;
+  grid-row: span 1;
+  min-height: 260px;
+}
+
+.masonryItem__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.35s ease;
+  filter: contrast(1.05) saturate(1.05);
+}
+.masonryItem:hover .masonryItem__img {
+  transform: scale(1.04);
+}
+
+.masonryItem__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: rgba(201, 168, 76, 0);
+  color: rgba(245, 240, 232, 0.95);
+  opacity: 0;
+  transition: opacity 0.25s ease, background 0.25s ease;
+}
+.masonryItem:hover .masonryItem__overlay {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.42);
+}
+.masonryItem__zoom {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 10px;
+  color: var(--primary);
+}
+.masonryItem__text {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+}
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.95);
+}
+.lightbox__panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+}
+.lightbox__img {
+  width: min(980px, 92vw);
+  height: min(640px, 70vh);
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.18);
+}
+.lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(245, 240, 232, 0.9);
+  cursor: pointer;
+}
+.lightbox__caption {
+  margin-top: 12px;
+  text-align: center;
+  color: rgba(245, 240, 232, 0.85);
+  font-family: var(--font-ui);
+}
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(245, 240, 232, 0.9);
+  cursor: pointer;
+}
+.lightbox__nav--left {
+  left: 16px;
+}
+.lightbox__nav--right {
+  right: 16px;
+}
+.lightbox__navIcon {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 1024px) {
+  .masonryItem--normal,
+  .masonryItem--tall {
+    grid-column: span 6;
+  }
+  .masonryItem--wide {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 768px) {
+  .masonry {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .masonryItem--normal,
+  .masonryItem--tall,
+  .masonryItem--wide {
+    grid-column: span 6;
+    min-height: 240px;
+  }
+}
+

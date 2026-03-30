@@ -1,0 +1,245 @@
+.waDock {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1600;
+}
+
+.waFloat {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #0b0b0b;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  padding: 10px 12px 10px 10px;
+  border-radius: 999px;
+  background: rgba(13, 13, 13, 0.72);
+  border: 1px solid rgba(53, 208, 127, 0.35);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  transform: translateY(0);
+  animation: waBounce 2.2s ease-in-out infinite;
+  cursor: pointer;
+  border-left-width: 1px;
+}
+
+.waFloat:hover {
+  animation-play-state: paused;
+  transform: translateY(-2px);
+  border-color: rgba(53, 208, 127, 0.6);
+}
+
+.waFloat--open {
+  animation-play-state: paused;
+}
+
+.waFloat__ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 208, 127, 0.22);
+  opacity: 0;
+  animation: waPulse 2.2s ease-in-out infinite;
+}
+
+.waFloat__iconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(53, 208, 127, 1), rgba(37, 171, 110, 0.95));
+  display: grid;
+  place-content: center;
+  box-shadow: 0 18px 50px rgba(53, 208, 127, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex: 0 0 auto;
+}
+
+.waFloat__icon {
+  width: 22px;
+  height: 22px;
+  color: #0b0b0b;
+}
+
+.waFloat__label {
+  color: rgba(245, 240, 232, 0.92);
+  font-size: 14px;
+  padding-right: 2px;
+}
+
+/* Preview card */
+.waCard {
+  position: absolute;
+  left: 0;
+  bottom: 68px;
+  width: 320px;
+  max-width: calc(100vw - 36px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(26, 26, 26, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 34px 110px rgba(0, 0, 0, 0.62);
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.waCard--open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.waCard__top {
+  background: linear-gradient(135deg, rgba(53, 208, 127, 0.95), rgba(37, 171, 110, 0.92));
+  padding: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.waCard__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.waCard__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  object-fit: contain;
+}
+.waCard__name {
+  font-family: var(--font-ui);
+  font-weight: 900;
+  color: #0b0b0b;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.waCard__sub {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  color: rgba(11, 11, 11, 0.82);
+}
+.waCard__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(11, 11, 11, 0.9);
+  cursor: pointer;
+}
+.waCard__mid {
+  padding: 12px 12px;
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(255, 255, 255, 0.06), transparent 55%),
+    rgba(245, 240, 232, 0.06);
+}
+.waBubble {
+  background: rgba(53, 208, 127, 0.14);
+  border: 1px solid rgba(53, 208, 127, 0.22);
+  color: rgba(245, 240, 232, 0.92);
+  padding: 10px 10px;
+  border-radius: 14px;
+  border-top-left-radius: 6px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.waCard__bottom {
+  padding: 12px 12px 12px;
+  background: rgba(13, 13, 13, 0.22);
+  display: grid;
+  gap: 10px;
+}
+.waCard__cta {
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(53, 208, 127, 1), rgba(37, 171, 110, 0.95));
+  color: #0b0b0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+.waCard__ctaIcon {
+  width: 18px;
+  height: 18px;
+}
+.waCard__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(245, 240, 232, 0.62);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+.waDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(53, 208, 127, 1);
+  box-shadow: 0 0 0 4px rgba(53, 208, 127, 0.18);
+}
+.waSep {
+  opacity: 0.55;
+}
+
+@keyframes waBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes waPulse {
+  0% {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .waDock {
+    left: 14px;
+    bottom: 14px;
+  }
+  .waFloat {
+    padding-right: 10px;
+  }
+  .waFloat__label {
+    display: none;
+  }
+  .waCard {
+    width: 300px;
+    bottom: 66px;
+  }
+}
+

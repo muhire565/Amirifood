@@ -1,0 +1,132 @@
+.section--testimonials {
+  background: radial-gradient(900px 500px at 50% 10%, rgba(201, 168, 76, 0.12), transparent 60%),
+    transparent;
+}
+
+.tWrap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.tNav {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(245, 240, 232, 0.9);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.tNav:hover {
+  transform: translateY(-1px);
+  border-color: rgba(201, 168, 76, 0.42);
+  background: rgba(201, 168, 76, 0.06);
+}
+.tNav__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.tViewport {
+  overflow: hidden;
+}
+.tTrack {
+  display: flex;
+  transition: transform 0.55s ease;
+}
+.tPage {
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  opacity: 0.98;
+}
+
+.tCard {
+  position: relative;
+  background: rgba(26, 26, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.4);
+  transform: scale(1);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.tCard.is-active {
+  border-left: 3px solid rgba(201, 168, 76, 0.9);
+  transform: scale(1.02);
+}
+
+.tCard__quote {
+  position: absolute;
+  top: -16px;
+  left: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 130px;
+  line-height: 1;
+  color: rgba(201, 168, 76, 0.16);
+  pointer-events: none;
+}
+.tCard__stars {
+  color: var(--primary);
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+.tCard__text {
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-style: italic;
+  color: rgba(245, 240, 232, 0.86);
+  line-height: 1.7;
+}
+.tCard__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.tAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #090909;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 1), rgba(184, 80, 42, 0.9));
+}
+.tName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: rgba(245, 240, 232, 0.95);
+}
+.tRole {
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+  .tPage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .tWrap {
+    grid-template-columns: 1fr;
+  }
+  .tNav {
+    display: none;
+  }
+  .tPage {
+    grid-template-columns: 1fr;
+  }
+}
+
