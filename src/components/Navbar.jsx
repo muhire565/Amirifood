@@ -79,6 +79,9 @@ export default function Navbar({
   mobileMenuOpen,
   setMobileMenuOpen,
   scrollToId,
+  onOpenAdmin,
+  onBackHome,
+  isAdminView,
 }) {
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('home')
@@ -130,6 +133,25 @@ export default function Navbar({
     scrollToId(id)
   }
 
+  if (isAdminView) {
+    return (
+      <header className={`nav nav--scrolled`}>
+        <div className="nav__inner">
+          <button className="nav__brand" type="button" onClick={onBackHome} aria-label="Back to website">
+            <img className="nav__logo" src={amiriLogo} alt="AMIRI Restaurant logo" />
+            <span className="nav__brandText">AMIRI</span>
+          </button>
+
+          <div className="nav__actions">
+            <button type="button" className="nav__adminBtn" onClick={onBackHome}>
+              Back to Website
+            </button>
+          </div>
+        </div>
+      </header>
+    )
+  }
+
   return (
     <>
       <header className={navClass}>
@@ -167,6 +189,9 @@ export default function Navbar({
 
             <button type="button" className="nav__order" onClick={() => go('order')}>
               Order Now
+            </button>
+            <button type="button" className="nav__adminBtn" onClick={onOpenAdmin}>
+              Admin Login
             </button>
 
             <button
@@ -227,6 +252,9 @@ export default function Navbar({
 
             <button type="button" className="mnav__cta" onClick={() => go('order')}>
               Order Now
+            </button>
+            <button type="button" className="mnav__admin" onClick={onOpenAdmin}>
+              Admin Login
             </button>
           </div>
         </div>

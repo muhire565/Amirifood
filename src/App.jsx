@@ -14,8 +14,10 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import Cart from './components/Cart.jsx'
 import WhatsAppFloat from './components/WhatsAppFloat.jsx'
+import AdminPortal from './components/AdminPortal.jsx'
 
 function App() {
+  const [adminView, setAdminView] = useState(() => window.location.pathname.startsWith('/admin'))
   const [cartItems, setCartItems] = useState([])
   const [cartOpen, setCartOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -63,6 +65,22 @@ function App() {
     scrollToId('order')
   }, [scrollToId])
 
+  const openAdminDashboard = useCallback(() => {
+    window.history.pushState({}, '', '/admin')
+    setAdminView(true)
+    setMobileMenuOpen(false)
+    setCartOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  const backToSite = useCallback(() => {
+    window.history.pushState({}, '', '/')
+    setAdminView(false)
+    setMobileMenuOpen(false)
+    setCartOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll('[data-reveal]'))
     if (targets.length === 0) return
@@ -80,42 +98,58 @@ function App() {
     return () => io.disconnect()
   }, [])
 
+  useEffect(() => {
+    const onPop = () => setAdminView(window.location.pathname.startsWith('/admin'))
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
   return (
     <div className="app">
-      <TopBar />
+      {!adminView ? <TopBar /> : null}
       <Navbar
         cartCount={cartCount}
-        cartOpen={cartOpen}
         setCartOpen={setCartOpen}
         mobileMenuOpen={mobileMenuOpen}
         setMobileMenuOpen={setMobileMenuOpen}
         scrollToId={scrollToId}
+        onOpenAdmin={openAdminDashboard}
+        onBackHome={backToSite}
+        isAdminView={adminView}
       />
 
-      <Cart
-        open={cartOpen}
-        setOpen={setCartOpen}
-        cartItems={cartItems}
-        cartTotal={cartTotal}
-        setQty={setQty}
-        removeFromCart={removeFromCart}
-        clearCart={clearCart}
-        onProceed={handleProceedToOrder}
-      />
+      {!adminView ? (
+        <Cart
+          open={cartOpen}
+          setOpen={setCartOpen}
+          cartItems={cartItems}
+          cartTotal={cartTotal}
+          setQty={setQty}
+          removeFromCart={removeFromCart}
+          clearCart={clearCart}
+          onProceed={handleProceedToOrder}
+        />
+      ) : null}
 
       <main>
-        <Hero scrollToId={scrollToId} />
-        <About scrollToId={scrollToId} />
-        <Menu addToCart={addToCart} />
-        <Catering scrollToId={scrollToId} />
-        <Testimonials />
-        <OrderForm cartItems={cartItems} cartTotal={cartTotal} clearCart={clearCart} />
-        <Gallery />
-        <Contact />
+        {adminView ? (
+          <AdminPortal />
+        ) : (
+          <>
+            <Hero scrollToId={scrollToId} />
+            <About scrollToId={scrollToId} />
+            <Menu addToCart={addToCart} />
+            <Catering scrollToId={scrollToId} />
+            <Testimonials />
+            <OrderForm cartItems={cartItems} cartTotal={cartTotal} clearCart={clearCart} />
+            <Gallery />
+            <Contact />
+          </>
+        )}
       </main>
 
-      <Footer scrollToId={scrollToId} />
-      <WhatsAppFloat />
+      {!adminView ? <Footer scrollToId={scrollToId} /> : null}
+      {!adminView ? <WhatsAppFloat /> : null}
     </div>
   )
 }

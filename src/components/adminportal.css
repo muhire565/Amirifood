@@ -1,0 +1,313 @@
+.section--admin {
+  background: linear-gradient(180deg, rgba(26, 26, 26, 0.24), rgba(13, 13, 13, 0.5));
+}
+
+.adminLogin,
+.adminPanel {
+  border-radius: 18px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: rgba(26, 26, 26, 0.92);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+}
+
+.adminLogin {
+  max-width: 520px;
+  margin: 20px auto 0;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.adminLogin__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.adminField {
+  display: grid;
+  gap: 8px;
+}
+.adminField span {
+  color: rgba(245, 240, 232, 0.88);
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+.adminField input {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--cream);
+  padding: 0 12px;
+}
+.adminField input:focus {
+  outline: none;
+  border-color: rgba(201, 168, 76, 0.6);
+}
+
+.adminBtn {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: var(--primary);
+  color: #090909;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  cursor: pointer;
+}
+.adminBtn:hover {
+  background: var(--primary-dark);
+}
+.adminBtn--ghost {
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--cream);
+}
+.adminBtn--ghost:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+}
+.adminBtn--danger {
+  background: rgba(184, 80, 42, 0.18);
+  color: rgba(255, 215, 207, 0.95);
+  border-color: rgba(184, 80, 42, 0.35);
+}
+
+.adminError {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 92, 92, 0.4);
+  background: rgba(255, 92, 92, 0.1);
+  color: rgba(255, 220, 220, 0.95);
+  padding: 10px 12px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.adminPanel {
+  margin-top: 20px;
+  padding: 16px;
+}
+
+.adminKpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.kpiCard {
+  border-radius: 14px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 10px 12px;
+}
+.kpiCard__label {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+.kpiCard__value {
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.adminPanel__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.adminMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adminMeta__chip {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(53, 208, 127, 0.14);
+  border: 1px solid rgba(53, 208, 127, 0.25);
+  color: rgba(220, 255, 236, 0.95);
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+.adminMeta__count {
+  color: rgba(245, 240, 232, 0.85);
+  font-family: var(--font-ui);
+}
+
+.adminActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.adminSelect {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--cream);
+  padding: 0 10px;
+}
+.adminSearch {
+  width: 260px;
+  max-width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--cream);
+  padding: 0 12px;
+}
+
+.adminNotice {
+  border-radius: 12px;
+  border: 1px solid rgba(53, 208, 127, 0.35);
+  background: rgba(53, 208, 127, 0.1);
+  color: rgba(220, 255, 236, 0.95);
+  padding: 10px 12px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.tableWrap {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: auto;
+}
+
+.ordersTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+.ordersTable th,
+.ordersTable td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+  font-family: var(--font-ui);
+  color: rgba(245, 240, 232, 0.9);
+}
+.ordersTable th {
+  position: sticky;
+  top: 0;
+  background: rgba(13, 13, 13, 0.96);
+  color: var(--primary);
+  z-index: 2;
+}
+.ordersTable tbody tr:hover {
+  background: rgba(201, 168, 76, 0.06);
+}
+.ordersTable__empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 28px 12px !important;
+}
+.mutedSmall {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.statusBadge {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+}
+.statusBadge--pending {
+  color: #ffdca9;
+  background: rgba(255, 180, 66, 0.12);
+  border: 1px solid rgba(255, 180, 66, 0.28);
+}
+.statusBadge--done {
+  color: #d6ffe7;
+  background: rgba(53, 208, 127, 0.13);
+  border: 1px solid rgba(53, 208, 127, 0.28);
+}
+
+.rowActions {
+  display: flex;
+  gap: 6px;
+}
+.rowBtn {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 10px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  cursor: pointer;
+}
+.rowBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.rowBtn--complete {
+  background: rgba(53, 208, 127, 0.14);
+  color: rgba(220, 255, 236, 0.95);
+  border-color: rgba(53, 208, 127, 0.35);
+}
+.rowBtn--delete {
+  background: rgba(255, 92, 92, 0.12);
+  color: rgba(255, 220, 220, 0.95);
+  border-color: rgba(255, 92, 92, 0.32);
+}
+
+.mobileOrders {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .adminKpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .tableWrap {
+    display: none;
+  }
+  .mobileOrders {
+    display: grid;
+    gap: 10px;
+  }
+  .orderCard {
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+  }
+  .orderCard__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .orderCard__name {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 1.05;
+    color: var(--cream);
+  }
+  .orderCard__row {
+    color: rgba(245, 240, 232, 0.88);
+    font-family: var(--font-ui);
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+}
